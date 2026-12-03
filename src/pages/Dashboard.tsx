@@ -40,10 +40,9 @@ function Dashboard() {
         if(loadingRef.current || !hashMore)return;
         setLoading(true)
         loadingRef.current=true;
-        customFetch(`/datakk?limit=${limit}&offset=${dataKk.length}`)
+        customFetch(`/datakk?limit=${limit}&offset=${offset}`)
         .then(res=>res.data)
         .then(data=>{
-            console.log(data.length,dataKk)
             setDataKk((prev)=>[...prev,...data])
             setOffset(prev=>prev+data.length)
             setHashMore(limit === data.length)
@@ -77,7 +76,8 @@ function Dashboard() {
         showLoading()
         return customFetch(`/warga/kk/${kk.id}`)
         .then(res=>res.data)
-        .then(data=>setWarga(data))
+        .then(data=>{
+            setWarga(data)})
         .catch(error=>error)
         .finally(()=>{hideLoading()})
     }
