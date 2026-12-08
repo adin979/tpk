@@ -19,6 +19,7 @@ function Dashboard() {
 
   useEffect(() => {
     const dataWarga =()=>{
+        setLimit(1)
         showLoading();
         customFetch(`/datakk?limit=${limit}&offset=${dataKk.length}`)
         .then(res=>res.data)
