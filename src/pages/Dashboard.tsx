@@ -71,6 +71,7 @@ function Dashboard() {
     },[dataKk,hashMore])
 
     function detailHandle(kk:DataKk){
+        console.log(kk)
         setSelectedKk(null)
         setSelectedKk(kk)
         showLoading()
@@ -138,6 +139,7 @@ function Dashboard() {
                                 </div>
                                 <div className='d_inline-flex fd_col gap_1rem'>
                                 <button className='cur_poin bg_#e4e37133E brd_var:text-xs bc_#e4e371E cl_#e4e371E text-sx' aria-label='Update KK' onClick={()=>updateData(kk?.id)}>
+                                    Detail
                                     <svg className='va_middle' stroke='currentColor' viewBox="0 0 24 24" height="18px" width="18px" fill="currentColor">
                                         <path d="M14,22V18.93l5.53-5.5q0.22-0.22 0.5-0.32T20.58,13q0.3,0 0.57,0.11q0.27,0.11 0.5,0.34l0.93,0.93q0.2,0.22 0.31,0.5T23,15.43t-0.1,0.56T22.58,16.5L17.08,22H14Zm7.5-6.58L20.58,14.5l0.92,0.92Zm-6,5.08h0.95l3.03-3.05l-0.45-0.47l-0.48-0.45L15.5,19.55V20.5ZM6,22q-0.82,0-1.41-0.59T4,20V4Q4,3.17 4.59,2.59T6,2h8l6,6v3H18V9H13V4H6V20h6v2H6Zm7-10Zm6.03,4.98l-0.48-0.45l0.93,0.93l-0.45-0.47Z"/>
                                     </svg>
