@@ -2,8 +2,8 @@ import {Link} from 'react-router-dom'
 
 const links={
     Home:{path:'/',icon:'home.svg'},
-    Insert:{path:'/insert-data',icon:'add.svg'},
-    Dashboard:{path:'/dashboard',icon:'dashboard.svg'}
+    Insert:{path:'insert-data',icon:'add.svg'},
+    Dashboard:{path:'dashboard',icon:'dashboard.svg'}
 }
 function Navbar({...props}){
     return(
