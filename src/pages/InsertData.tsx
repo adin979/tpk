@@ -26,7 +26,7 @@ function InsertData(){
     })
     const [dataWarga,setDataWarga] = useState<DataWarga[]>([{
         id:null,
-        no_kk:'',
+        kk_id:null,
         nama_lengkap: '',
         nik: '',
         jenis_kelamin: '',
@@ -74,7 +74,7 @@ function InsertData(){
                     provinsi: data.provinsi,
                     image_url:data.image_url
                 })
-                setDataWarga(data.anggota_keluarga.map((d:DataWarga)=>({...d,no_kk:data.no_kk})))
+                setDataWarga(data.anggota_keluarga.map((d:DataWarga)=>({...d,kk_id:data.id})))
             })
             .catch(error=>error)
             .finally(()=>hideLoading())
@@ -109,7 +109,7 @@ function InsertData(){
                     toast('success','Data warga berhasil disimpan')
                     setDataWarga(prev => prev.map(member => ({
                         ...member,
-                        no_kk: data.no_kk ?? member.no_kk
+                        kk_id: data.kk_id ?? member.kk_id
                     })))
                 })
                 .catch(error=>toast('error',`Gagal menyimpan ${error}`))
@@ -143,7 +143,7 @@ function InsertData(){
                 </Card>
                 }
             <section>
-                <FormEl title='Input Data' className="" 
+                <FormEl title='Input Data'
                 button={{text:"Kirim",
                 className:"p_12px brd_8px fs_13px fw_600E cur-poin bg_H2563eb cl_Hffffff bd_nn bsd_3pxS3pxS4px_var-accent"}} 
                 onSubmit={handleSubmit}>
@@ -177,13 +177,13 @@ function InsertData(){
                         <div className="d_grid Mgtc_repeat:2E~minmax:0~1fr gap_17px_20px w_var:full">
                                 <InputField 
                                 label={{content:"Nomor Kartu Keluarga"}}
-                                type="text"
+                                type="hidden"
                                 name="kartu_keluarga"
                                 id="kartu_keluarga"
-                                value={dataKk.no_kk}
+                                value={String(member.kk_id)}
                                 className='textTransform_uppercase'
                                 required
-                                onChange={(e)=>handleWargaChange(index,'no_kk',e.currentTarget.value)}
+                                onChange={(e)=>handleWargaChange(index,'kk_id',e.currentTarget.value)}
                                 />
                                 <InputField
                                 label={{content:"NIK"}}

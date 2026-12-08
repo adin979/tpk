@@ -13,7 +13,7 @@ export interface DataKk {
 
 export interface DataWarga {
   id:number|null
-  no_kk: string;
+  kk_id: number|null;
   nama_lengkap: string;
   nik: string;
   jenis_kelamin: string;
